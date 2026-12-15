@@ -1,0 +1,16 @@
+[Unit]
+Description=Galaxy Power Limit BMC Daemon v3
+After=local-fs.target
+ConditionPathExists=/var/lib/galaxy-power/limit.conf
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/galaxy-power-daemon-3
+Restart=on-failure
+RestartSec=2
+User=root
+RuntimeDirectory=galaxy-power
+RuntimeDirectoryMode=0700
+
+[Install]
+WantedBy=multi-user.target
